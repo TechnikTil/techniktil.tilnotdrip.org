@@ -1,4 +1,4 @@
-FROM node:24.16.0 AS builder
+FROM node:26.15.0 AS builder
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 RUN corepack enable
@@ -15,7 +15,7 @@ RUN pnpm run db:generate
 WORKDIR /app/backend
 RUN pnpm run build
 
-FROM node:24.16.0-slim AS production
+FROM node:26.15.0-slim AS production
 ENV NODE_ENV="production"
 WORKDIR /app
 
